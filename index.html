@@ -1,0 +1,173 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#111318">
+  <title>REAL — Workout Tracker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">R</div>
+        <div>
+          <h1>REAL</h1>
+          <p>YOUR TRAINING SPACE</p>
+        </div>
+      </div>
+      <div class="avatar">R</div>
+    </header>
+
+    <main id="main-content">
+      <section class="screen active" id="home-screen">
+        <div class="greeting">
+          <p class="eyebrow" id="today-date">YOUR TRAINING</p>
+          <h2>Let's get to work.</h2>
+          <p class="subtext">Small steps. Consistent effort.</p>
+        </div>
+
+        <article class="workout-card">
+          <div class="card-top">
+            <span class="tag" id="workout-tag">TODAY</span>
+            <span class="muted" id="workout-type">SCHEDULE</span>
+          </div>
+          <h3 id="today-workout">Loading workout...</h3>
+          <p id="workout-description">Your training plan will appear here.</p>
+          <div class="workout-meta">
+            <span id="exercise-count">0 exercises</span>
+            <span>·</span>
+            <span>3 sets each</span>
+          </div>
+          <button class="primary-button" id="start-workout">Start workout <span>→</span></button>
+        </article>
+
+        <section class="stats-section">
+          <div class="section-heading">
+            <h3>This week</h3>
+          </div>
+          <div class="stats-grid">
+            <article class="stat-card">
+              <span class="stat-label">WORKOUTS</span>
+              <strong id="weekly-workouts">0</strong>
+              <span class="stat-foot">sessions logged</span>
+            </article>
+            <article class="stat-card">
+              <span class="stat-label">SETS</span>
+              <strong id="weekly-sets">0</strong>
+              <span class="stat-foot">sets completed</span>
+            </article>
+          </div>
+        </section>
+
+        <article class="upcoming-card">
+          <p class="eyebrow">UP NEXT</p>
+          <h3 id="next-workout">—</h3>
+          <p id="next-workout-date">—</p>
+        </article>
+      </section>
+
+      <section class="screen" id="workout-screen">
+        <div class="screen-heading">
+          <p class="eyebrow" id="workout-day-label">YOUR SESSION</p>
+          <h2 id="workout-title">Workout</h2>
+          <p class="subtext" id="workout-subtitle">Complete each set at your own pace.</p>
+        </div>
+
+        <div class="workout-progress">
+          <div class="progress-label">
+            <span>Session progress</span>
+            <span id="progress-text">0 / 0 sets</span>
+          </div>
+          <div class="progress-track">
+            <div id="progress-fill"></div>
+          </div>
+        </div>
+
+        <div id="exercise-list"></div>
+
+        <button class="finish-button" id="finish-workout">Finish workout</button>
+        <button class="secondary-button" id="back-home">Back to home</button>
+      </section>
+
+      <section class="screen" id="history-screen">
+        <div class="screen-heading">
+          <p class="eyebrow">YOUR JOURNEY</p>
+          <h2>History</h2>
+          <p class="subtext">Your completed workouts.</p>
+        </div>
+        <div id="history-list"></div>
+      </section>
+
+      <section class="screen" id="progress-screen">
+        <div class="screen-heading">
+          <p class="eyebrow">OVERVIEW</p>
+          <h2>Progress</h2>
+          <p class="subtext">Consistency over time.</p>
+        </div>
+        <div id="progress-content"></div>
+      </section>
+
+      <section class="screen" id="settings-screen">
+  <div class="screen-heading">
+    <p class="eyebrow">PERSONALIZE</p>
+    <h2>Settings</h2>
+    <p class="subtext">Your app, your training.</p>
+  </div>
+
+  <div id="settings-content"></div>
+
+  <div class="settings-group">
+    <h3>Exercise editor</h3>
+    <p class="subtext">Customize the exercises in each workout.</p>
+
+    <label for="edit-workout">Select workout</label>
+    <select id="edit-workout">
+      <option value="Upper A">Upper A</option>
+      <option value="Lower A">Lower A</option>
+      <option value="Upper B">Upper B</option>
+      <option value="Lower B">Lower B</option>
+    </select>
+
+    <div id="editor-exercises"></div>
+
+    <button class="primary-button" id="add-exercise">
+      + Add exercise
+    </button>
+
+    <button class="finish-button" id="save-exercises">
+      Save workout
+    </button>
+  </div>
+</section>
+    </main>
+
+    <nav class="bottom-nav">
+      <button class="nav-button active" data-screen="home-screen">
+        <span class="nav-icon">⌂</span>
+        <span>Home</span>
+      </button>
+      <button class="nav-button" data-screen="workout-screen">
+        <span class="nav-icon">◈</span>
+        <span>Workout</span>
+      </button>
+      <button class="nav-button" data-screen="history-screen">
+        <span class="nav-icon">↺</span>
+        <span>History</span>
+      </button>
+      <button class="nav-button" data-screen="progress-screen">
+        <span class="nav-icon">⌁</span>
+        <span>Progress</span>
+      </button>
+      <button class="nav-button" data-screen="settings-screen">
+        <span class="nav-icon">⚙</span>
+        <span>Settings</span>
+      </button>
+    </nav>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
